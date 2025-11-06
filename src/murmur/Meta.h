@@ -147,6 +147,7 @@ public:
 #endif
 
 	Version::full_t m_suggestVersion;
+	Version::full_t m_requireMinVersion;
 	std::optional< bool > suggestPositional;
 	std::optional< bool > suggestPushToTalk;
 

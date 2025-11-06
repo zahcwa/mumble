@@ -317,6 +317,14 @@ void Server::msgAuthenticate(ServerUser *uSource, MumbleProto::Authenticate &msg
 		}
 	}
 
+	if (uSource->m_version < Meta::mp->m_requireMinVersion) {
+		reason = QString::fromLatin1(
+			"Your client does not meet the minimum required version set by the server administrators (<=%1)"
+		).arg(Version::toString(Meta::mp->m_requireMinVersion));
+		rtType = MumbleProto::Reject_RejectType_WrongVersion;
+		ok     = false;
+	}
+
 	if (!ok) {
 		log(uSource, QString("Rejected connection from %1: %2")
 						 .arg(addressToString(uSource->peerAddress(), uSource->peerPort()), reason));

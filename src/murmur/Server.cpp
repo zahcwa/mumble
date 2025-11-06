@@ -370,6 +370,7 @@ void Server::readParams() {
 	iPluginMessageBurst                = Meta::mp->iPluginMessageBurst;
 	broadcastListenerVolumeAdjustments = Meta::mp->broadcastListenerVolumeAdjustments;
 	m_suggestVersion                   = Meta::mp->m_suggestVersion;
+	m_requireMinVersion                = Meta::mp->m_requireMinVersion;
 	m_suggestPositional                = Meta::mp->suggestPositional;
 	m_suggestPushToTalk                = Meta::mp->suggestPushToTalk;
 	iOpusThreshold                     = Meta::mp->iOpusThreshold;
@@ -455,6 +456,9 @@ void Server::readParams() {
 	m_dbWrapper.getConfigurationTo(iServerNum, "suggestversion", suggestVersion);
 	m_suggestVersion = Version::fromString(suggestVersion);
 
+	QString requireMinVersion = Version::toConfigString(m_requireMinVersion);
+	m_dbWrapper.getConfigurationTo(iServerNum, "requireversion", requireMinVersion);
+	m_requireMinVersion = Version::fromString(requireMinVersion);
 
 	m_dbWrapper.getConfigurationTo(iServerNum, "suggestpositional", m_suggestPositional);
 	m_dbWrapper.getConfigurationTo(iServerNum, "suggestpushtotalk", m_suggestPushToTalk);
@@ -606,6 +610,8 @@ void Server::setLiveConf(const QString &key, const QString &value) {
 		qrChannelName = !v.isNull() ? QRegularExpression(v) : Meta::mp->qrChannelName;
 	else if (key == "suggestversion")
 		m_suggestVersion = !v.isNull() ? Version::fromConfig(v) : Meta::mp->m_suggestVersion;
+	else if (key == "requireversion")
+		m_requireMinVersion = !v.isNull() ? Version::fromConfig(v) : Meta::mp->m_requireMinVersion;
 	else if (key == "suggestpositional")
 		m_suggestPositional =
 			!v.isNull() ? (v.isEmpty() ? std::nullopt : std::optional< bool >(v.compare("true", Qt::CaseInsensitive)))

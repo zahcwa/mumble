@@ -331,6 +331,7 @@ void MetaParams::read(QString fname) {
 	bBanSuccessful = typeCheckedFromSettings("autobanSuccessfulConnections", bBanSuccessful);
 
 	m_suggestVersion = Version::fromConfig(qsSettings->value("suggestVersion"));
+	m_requireMinVersion = Version::fromConfig(qsSettings->value("requireMinVersion"));
 
 	QString strVal = qsSettings->value("suggestpositional").toString();
 	suggestPositional =
@@ -432,6 +433,7 @@ void MetaParams::read(QString fname) {
 	qmConfig.insert(QLatin1String("forceExternalAuth"),
 					bForceExternalAuth ? QLatin1String("true") : QLatin1String("false"));
 	qmConfig.insert(QLatin1String("suggestversion"), Version::toConfigString(m_suggestVersion));
+	qmConfig.insert(QLatin1String("requireversion"), Version::toConfigString(m_requireMinVersion));
 	qmConfig.insert(QLatin1String("suggestpositional"),
 					suggestPositional ? QStringLiteral("true") : QStringLiteral("false"));
 	qmConfig.insert(QLatin1String("suggestpushtotalk"),

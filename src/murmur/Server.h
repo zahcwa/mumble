@@ -156,6 +156,7 @@ public:
 	bool broadcastListenerVolumeAdjustments;
 
 	Version::full_t m_suggestVersion;
+	Version::full_t m_requireMinVersion;
 
 	std::optional< bool > m_suggestPositional;
 	std::optional< bool > m_suggestPushToTalk;
